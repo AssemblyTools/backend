@@ -1,3 +1,18 @@
 server.port: 8080
 
-spring.application.name: core
+info.app:
+  name: '@project.artifactId@'
+  version: '@project.version@'
+  timestamp: '@timestamp@'
+  environment: '???'
+  context: '???'
+
+management:
+  endpoints.web.exposure.include: health,info
+  info.env.enabled: true
+  endpoint.health.show-details: when_authorized
+
+spring:
+  profiles.active: local
+  jpa.open-in-view: true
+  application.name: core
